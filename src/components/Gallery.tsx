@@ -227,7 +227,7 @@ export function GalleryPreview() {
               type="button"
               onClick={closeModal}
               aria-label="Close photo preview"
-              className="absolute right-0 top-0 z-30 flex h-11 w-11 items-center justify-center rounded-full text-white shadow-lg transition hover:text-red-600 sm:-right-4 sm:-top-4"
+              className="absolute right-0 top-0 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#06285f] shadow-lg transition hover:bg-red-50 hover:text-red-600 sm:-right-4 sm:-top-4"
             >
               <X className="h-6 w-6" strokeWidth={3} />
             </button>
