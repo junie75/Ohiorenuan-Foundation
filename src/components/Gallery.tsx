@@ -1,5 +1,8 @@
-// "use client";
+"use client";
 // import React from "react";
+
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 // const galleryImages = [
 //   "/GalleryImages/Gallery1.jpg",
@@ -71,6 +74,63 @@ const galleryImages = Array.from({ length: 18 }, (_, index) => ({
 }));
 
 export function GalleryPreview() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+
+  const selectedImage =
+    selectedIndex !== null ? galleryImages[selectedIndex] : null;
+
+  function scrollGallery(direction: "left" | "right") {
+    const container = scrollRef.current;
+    if (!container) return;
+
+    const scrollAmount = container.clientWidth * 0.8;
+
+    container.scrollBy({
+      left: direction === "left" ? -scrollAmount : scrollAmount,
+      behavior: "smooth",
+    });
+  }
+
+  function openModal(index: number) {
+    setSelectedIndex(index);
+  }
+
+  function closeModal() {
+    setSelectedIndex(null);
+  }
+
+  function showPreviousImage() {
+    setSelectedIndex((current) => {
+      if (current === null) return current;
+      return current === 0 ? galleryImages.length - 1 : current - 1;
+    });
+  }
+
+  function showNextImage() {
+    setSelectedIndex((current) => {
+      if (current === null) return current;
+      return current === galleryImages.length - 1 ? 0 : current + 1;
+    });
+  }
+
+  useEffect(() => {
+    if (selectedIndex === null) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") closeModal();
+      if (event.key === "ArrowLeft") showPreviousImage();
+      if (event.key === "ArrowRight") showNextImage();
+    }
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedIndex]);
   return (
     <section id="gallery" className="bg-white px-5 py-14">
       <div className="mx-auto max-w-7xl">
@@ -91,8 +151,18 @@ export function GalleryPreview() {
           </p> */}
         </div>
 
-        <div
-          className={`
+        <div className="relative mt-8">
+          <button
+            type="button"
+            onClick={() => scrollGallery("left")}
+            aria-label="Scroll gallery left"
+            className="absolute left-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#06285f] shadow-lg ring-1 ring-slate-200 transition hover:bg-blue-50 md:flex"
+          >
+            <ChevronLeft className="h-6 w-6" strokeWidth={3} />
+          </button>
+          <div
+            ref={scrollRef}
+            className={`
             mt-8 grid auto-cols-[82%] grid-flow-col gap-4 overflow-x-auto
             scroll-smooth pb-4 snap-x snap-mandatory
             [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
@@ -102,28 +172,96 @@ export function GalleryPreview() {
             xl:auto-cols-[24%]
             
           `}
-        >
-          {galleryImages.map((image, index) => (
-            <div
-              key={image.src}
-              className={`
-                snap-center overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5
-                shadow-lg shadow-slate-200/70
+          >
+            {galleryImages.map((image, index) => (
+              <button
+                key={image.src}
+                onClick={() => openModal(index)}
+                //     className={`
+                //     snap-center overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5
+                //     shadow-lg shadow-slate-200/70
 
-                ${/*index % 7 === 0 ? "md:col-span-2 md:row-span-2" :*/ ""}
-              `}
-            >
-              <div className="aspect-[4/3] overflow-hidden rounded-xl m">
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  className="h-full w-full object-cover transition duration-300 hover:scale-105"
-                />
-              </div>
-            </div>
-          ))}
+                //     ${/*index % 7 === 0 ? "md:col-span-2 md:row-span-2" :*/ ""}
+                //   `}
+                className="
+                  snap-center overflow-hidden rounded-2xl border border-slate-200
+                  bg-white p-2 text-left shadow-lg shadow-slate-200/70
+                  transition hover:-translate-y-1 hover:shadow-xl
+                  focus:outline-none focus:ring-4 focus:ring-red-600/20
+                "
+              >
+                <div className="aspect-[4/3] overflow-hidden rounded-xl m">
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    className="h-full w-full object-cover transition duration-300 hover:scale-105"
+                  />
+                </div>
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => scrollGallery("right")}
+            aria-label="Scroll gallery right"
+            className="absolute right-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#06285f] shadow-lg ring-1 ring-slate-200 transition hover:bg-blue-50 md:flex"
+          >
+            <ChevronRight className="h-6 w-6" strokeWidth={3} />
+          </button>
         </div>
       </div>
+
+      {selectedImage && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/90 px-4 py-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Photo preview"
+          onClick={closeModal}
+        >
+          <div
+            className="relative flex max-h-full w-full max-w-6xl items-center justify-center"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={closeModal}
+              aria-label="Close photo preview"
+              className="absolute right-0 top-0 z-30 flex h-11 w-11 items-center justify-center rounded-full text-white shadow-lg transition hover:text-red-600 sm:-right-4 sm:-top-4"
+            >
+              <X className="h-6 w-6" strokeWidth={3} />
+            </button>
+
+            <button
+              type="button"
+              onClick={showPreviousImage}
+              aria-label="Show previous photo"
+              className="absolute left-2 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#06285f] shadow-lg transition hover:bg-blue-50 sm:left-4"
+            >
+              <ChevronLeft className="h-6 w-6" strokeWidth={3} />
+            </button>
+
+            <img
+              src={selectedImage.src}
+              alt={selectedImage.alt}
+              className="max-h-[82vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
+            />
+
+            <button
+              type="button"
+              onClick={showNextImage}
+              aria-label="Show next photo"
+              className="absolute right-2 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#06285f] shadow-lg transition hover:bg-blue-50 sm:right-4"
+            >
+              <ChevronRight className="h-6 w-6" strokeWidth={3} />
+            </button>
+
+            {/* <div className="absolute bottom-4 rounded-full bg-slate-950/70 px-4 py-2 text-sm font-bold text-white">
+              {selectedIndex! + 1} / {galleryImages.length}
+            </div> */}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

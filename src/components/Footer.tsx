@@ -42,7 +42,7 @@ export function Footer() {
           <h3 className="font-black text-blue-950">Contact Us</h3>
 
           <div className="mt-4 space-y-2 text-sm text-slate-700">
-            <div className="flex flex-row gap-2 items-center">
+            <div className="flex flex-row gap-2 ">
               <LucideIcon iconName="location" scale={1.5} />
               <p>
                 3, Ezobi Street, Avbiosi New Iuleha, Owan West L.G.A., Edo State
