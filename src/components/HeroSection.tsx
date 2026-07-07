@@ -60,9 +60,9 @@ export function HeroSection() {
       id="home"
       className="relative overflow-hidden px-5 py-16 text-center sm:py-20 "
     >
-      {/* <div className="absolute left-8 top-20 text-3xl text-red-300">✦</div>
+      <div className="absolute left-8 top-20 text-3xl text-red-300">✦</div>
       <div className="absolute right-12 top-32 text-2xl text-red-300">✦</div>
-      <div className="absolute bottom-12 left-16 text-2xl text-red-200">✦</div> */}
+      <div className="absolute bottom-12 left-16 text-2xl text-red-200">✦</div>
       <div className="mx-auto max-w-3xl ">
         <div className="flex-col flex items-center justify-center gap-6 sm:flex-row">
           <img
