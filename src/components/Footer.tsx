@@ -1,6 +1,8 @@
 import { siteConfig } from "@/data/siteConfig";
 import { LucideIcon } from "./FoundationIcons";
-
+import LocationOnIcon from "@mui/icons-material/LocationOn";
+import EmailIcon from "@mui/icons-material/Email";
+import PhoneIcon from "@mui/icons-material/Phone";
 // export function Footer() {
 //   return (
 //     <footer className="bg-slate-950 px-6 py-8 text-center text-sm text-slate-400">
@@ -43,19 +45,23 @@ export function Footer() {
 
           <div className="mt-4 space-y-2 text-sm text-slate-700">
             <div className="flex flex-row gap-2 ">
-              <LucideIcon iconName="location" scale={1.5} />
+              {/* <LucideIcon iconName="location" /> */}
+              <LocationOnIcon />
               <p>
                 3, Ezobi Street, Avbiosi New Iuleha, Owan West L.G.A., Edo State
               </p>
             </div>
             <div className="flex flex-row gap-2 items-center">
-              <LucideIcon iconName="email" scale={0.7} />
-              <p>avbiosi1913@gmail.com</p>
+              <EmailIcon />
+              <p>ohiorenuan.fdn@gmail.com</p>
             </div>
 
-            <div className="flex flex-row gap-2 items-center">
-              <LucideIcon iconName="phone" scale={0.7} />
-              <p>08062539248 / 09039515383</p>
+            <div className="flex flex-row gap-2 items-start">
+              <PhoneIcon />
+              <div>
+                <p>Gabriel Aideloje: +234 08062539248, +234 09039515383</p>
+                <p>Leonard Aideloje: +44 07872907028</p>
+              </div>
             </div>
           </div>
         </div>
